@@ -117,3 +117,10 @@ for (const key in sample){
     console.log(`${key}: ${sample[key]}`);
 }
 
+console.log("\nAll product info after inventory updates (Object.entries) ==");
+for (const p of products) {
+  const entries = Object.entries(p);
+  const line = entries.map(([k, v]) => `${k}: ${v}`).join(" | ");
+  console.log(line);
+}
+
