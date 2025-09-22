@@ -42,3 +42,18 @@ for (const p of products){
 console.log("Category discounts applied ==");
 console.table(products, ["name", "category", "price", "categoryDiscountRate", "priceAfterCategory", "inventory"]);
 
+//step 4
+function extraDiscountRate(customerType){
+    let rate = 0;
+    if (customerType == "student"){
+        rate = 0.05;
+    }
+    else if (customerType == "senior"){
+        rate = 0.07;
+    }
+    else{
+        rate = 0;
+    }
+    return rate;
+}
+
