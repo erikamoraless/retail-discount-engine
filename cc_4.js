@@ -110,3 +110,10 @@ function getProductByName(name){
   console.log(`  Extra discount (${Math.round(extraRate * 100)}%): -$${discountAmount}`);
   console.log(`  Total due: $${total}`);
 
+//step 6
+console.long("\nKey/Value pairs");
+const sample = products[0];
+for (const key in sample){
+    console.log(`${key}: ${sample[key]}`);
+}
+
