@@ -57,3 +57,56 @@ function extraDiscountRate(customerType){
     return rate;
 }
 
+//step 5
+const customers = [
+    {id: 1,
+    customerType: "regular",
+    cart: {"laptop": 1, "banana": 5, "short": 2},
+    },
+    {
+        id: 2,
+        customerType: "student",
+        cart: {"smartphone": 1, "couch" : 1, "shirt": 1},
+    },
+    {
+        id: 3, 
+        customerType: "senior",
+        cart: {"laptop": 1, "couch": 2, "banana": 2},
+    },
+];
+
+function getProductByName(name){
+    return products.find(p => p.name == name);
+}
+
+  console.log(`\nCustomer #${customer.id} (${customer.customerType}) cart:`);
+
+  for (const [itemName, qtyRequested] of Object.entries(customer.cart)) {
+    const prod = getProductByName(itemName);
+    if (!prod) {
+      console.warn(`  - ${itemName} not found in inventory.`);
+      continue;
+    }
+
+    const qtySold = Math.min(qtyRequested, prod.inventory);
+    if (qtySold < qtyRequested) {
+      console.warn(`  - Requested ${qtyRequested} x ${itemName}, only ${qtySold} available.`);
+    }
+
+    const line = toMoney(prod.priceAfterCategory * qtySold);
+    subtotal += line;
+
+    prod.inventory -= qtySold;
+
+    console.log(
+      `  - ${itemName} x${qtySold} @ $${prod.priceAfterCategory} = $${line}`
+    );
+  }
+
+  const discountAmount = toMoney(subtotal * extraRate);
+  const total = toMoney(subtotal - discountAmount);
+
+  console.log(`  Subtotal: $${subtotal}`);
+  console.log(`  Extra discount (${Math.round(extraRate * 100)}%): -$${discountAmount}`);
+  console.log(`  Total due: $${total}`);
+
